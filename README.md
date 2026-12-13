@@ -57,21 +57,20 @@ sync reads through it; a caller that never uses the Key Vault source still confi
 - [`examples/complete`](./examples/complete) - repository, environment and (gated) organization
   scopes, plus the (gated) Key Vault sync.
 
-
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
 
 | Name | Version |
-|------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9.0, < 2.0.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 4.0.0, < 5.0.0 |
+| ---- | ------- |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.17.0, < 2.0.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 5.0.0, < 6.0.0 |
 | <a name="requirement_github"></a> [github](#requirement\_github) | >= 6.0.0, < 7.0.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 4.0.0, < 5.0.0 |
+| ---- | ------- |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 5.0.0, < 6.0.0 |
 | <a name="provider_github"></a> [github](#provider\_github) | >= 6.0.0, < 7.0.0 |
 
 ## Modules
@@ -81,7 +80,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [github_actions_environment_secret.this](https://registry.terraform.io/providers/integrations/github/latest/docs/resources/actions_environment_secret) | resource |
 | [github_actions_environment_variable.this](https://registry.terraform.io/providers/integrations/github/latest/docs/resources/actions_environment_variable) | resource |
 | [github_actions_organization_secret.this](https://registry.terraform.io/providers/integrations/github/latest/docs/resources/actions_organization_secret) | resource |
@@ -93,14 +92,14 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_secrets"></a> [secrets](#input\_secrets) | GitHub Actions secrets to manage, keyed by a stable logical name.<br/>  secret\_name  the secret name in GitHub (defaults to the map key).<br/>  scope        repository (default), organization, or environment.<br/>  repository   required for repository and environment scopes.<br/>  environment  required for environment scope.<br/>  visibility   organization scope only: all, private, or selected.<br/>  selected\_repository\_ids  organization scope with visibility = selected.<br/>  value        a literal value (sensitive). Exactly one of value or key\_vault\_id.<br/>  key\_vault\_id + key\_vault\_secret\_name  read the value from a Key Vault secret and sync it<br/>               (key\_vault\_secret\_name defaults to secret\_name). Needs the azurerm provider<br/>               configured with data-plane access to the vault. | <pre>map(object({<br/>    secret_name             = optional(string)<br/>    scope                   = optional(string, "repository")<br/>    repository              = optional(string)<br/>    environment             = optional(string)<br/>    visibility              = optional(string)<br/>    selected_repository_ids = optional(list(number))<br/>    value                   = optional(string)<br/>    key_vault_id            = optional(string)<br/>    key_vault_secret_name   = optional(string)<br/>  }))</pre> | `{}` | no |
 | <a name="input_variables"></a> [variables](#input\_variables) | GitHub Actions variables to manage, keyed by a stable logical name.<br/>  variable\_name  the variable name in GitHub (defaults to the map key).<br/>  scope          repository (default), organization, or environment.<br/>  repository     required for repository and environment scopes.<br/>  environment    required for environment scope.<br/>  visibility     organization scope only: all, private, or selected.<br/>  selected\_repository\_ids  organization scope with visibility = selected.<br/>  value          the variable value. | <pre>map(object({<br/>    variable_name           = optional(string)<br/>    scope                   = optional(string, "repository")<br/>    repository              = optional(string)<br/>    environment             = optional(string)<br/>    visibility              = optional(string)<br/>    selected_repository_ids = optional(list(number))<br/>    value                   = string<br/>  }))</pre> | `{}` | no |
 
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_secret_names"></a> [secret\_names](#output\_secret\_names) | Managed secret names by logical key and scope (values are never exported). |
 | <a name="output_synced_from_key_vault"></a> [synced\_from\_key\_vault](#output\_synced\_from\_key\_vault) | Logical keys of secrets whose value was synced from Key Vault. |
 | <a name="output_variable_names"></a> [variable\_names](#output\_variable\_names) | Managed variable names by logical key and scope. |

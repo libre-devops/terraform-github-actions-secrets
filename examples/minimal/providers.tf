@@ -7,4 +7,7 @@ provider "github" {
 # so a bare provider is enough; a real github-only run still needs az login / ARM_* for it to init.
 provider "azurerm" {
   features {}
+
+  # azurerm 5 registers no resource providers by default, and this example needs none.
+  resource_providers_to_register = []
 }
