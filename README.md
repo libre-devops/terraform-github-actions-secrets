@@ -57,6 +57,23 @@ sync reads through it; a caller that never uses the Key Vault source still confi
 - [`examples/complete`](./examples/complete) - repository, environment and (gated) organization
   scopes, plus the (gated) Key Vault sync.
 
+## Terraform policy
+
+[`policies`](./policies) holds [Terraform policies](https://developer.hashicorp.com/terraform/policy) for
+the resources this module manages. In an HCP Terraform or Terraform Enterprise policy set they check
+every plan, whichever module or resource block a resource comes from.
+
+| Policy | Resource | What it asks for |
+|--------|----------|------------------|
+| `not_for_every_repository` | `github_actions_organization_secret` | Set visibility to private or selected, so that public repositories do not get the secret unless somebody names them. Ignore this if every repository in the organisation is meant to have it. |
+
+They warn and never stop a run, and the module works the same without them. To use them, copy the
+folder at a release tag into the repository behind your policy set, and raise `enforcement_level` on
+the ones that should stop a run. They need Terraform 1.17 or later. `just policy` checks them with
+[`tfpolicy`](https://developer.hashicorp.com/terraform/policy/install), and the
+[Terraform policy standards](https://libredevops.org/docs/documents/terraform-policy-standards) say how
+they are written.
+
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
 
